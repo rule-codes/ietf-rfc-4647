@@ -31,7 +31,7 @@ extension IETF.RFC.`4647` {
 }
 
 extension IETF.RFC.`4647`.Range {
-    public var isWildcard: Bool { subtags == ["*"] }
+    public var isWildcard: Bool { subtags.count == 1 && subtags[0] == "*" }
 
     public var value: String { subtags.joined(separator: "-") }
 }

@@ -5,10 +5,11 @@
     import Testing
 
     extension Allocations {
-        static let tags: [IETF.BCP.`47`.Tag] = [
-            try! IETF.BCP.`47`.Tag("en"), try! IETF.BCP.`47`.Tag("en-US"), try! IETF.BCP.`47`.Tag("de-CH"),
-        ]
-        static let ranges: [IETF.RFC.`4647`.Range] = [try! IETF.RFC.`4647`.Range("en-US")]
+        static func tags() throws -> [IETF.BCP.`47`.Tag] {
+            [try IETF.BCP.`47`.Tag("en"), try IETF.BCP.`47`.Tag("en-US"), try IETF.BCP.`47`.Tag("de-CH")]
+        }
+
+        static func ranges() throws -> [IETF.RFC.`4647`.Range] { [try IETF.RFC.`4647`.Range("en-US")] }
 
         @Test
         func `Range.init(_: some StringProtocol) keeps the subtags`() {
@@ -19,53 +20,63 @@
         }
 
         @Test
-        func `Range.init(_: Tag) keeps the subtags of the tag`() {
+        func `Range.init(_: Tag) keeps the subtags of the tag`() throws {
+            let tags = try Self.tags()
             // CEILING: the range keeps an array of subtag strings.
             Self.record("IETF.RFC.`4647`.Range.init(_: IETF.BCP.`47`.Tag)", expected: 3) {
-                Benchmark.consume(IETF.RFC.`4647`.Range(Self.tags[1]))
+                Benchmark.consume(IETF.RFC.`4647`.Range(tags[1]))
             }
         }
 
         @Test
-        func `Filtering.basic(_:in:) keeps the matching tags`() {
+        func `Filtering.basic(_:in:) keeps the matching tags`() throws {
+            let tags = try Self.tags()
+            let ranges = try Self.ranges()
             // CEILING: the match lowercases the subtags and keeps the results.
             Self.record("IETF.RFC.`4647`.Filtering.basic(_:in:)", expected: 13) {
-                Benchmark.consume(IETF.RFC.`4647`.Filtering.basic(Self.ranges, in: Self.tags))
+                Benchmark.consume(IETF.RFC.`4647`.Filtering.basic(ranges, in: tags))
             }
         }
 
         @Test
-        func `Filtering.extended(_:in:) keeps the matching tags`() {
+        func `Filtering.extended(_:in:) keeps the matching tags`() throws {
+            let tags = try Self.tags()
+            let ranges = try Self.ranges()
             // CEILING: the match lowercases the subtags and keeps the results.
             Self.record("IETF.RFC.`4647`.Filtering.extended(_:in:)", expected: 13) {
-                Benchmark.consume(IETF.RFC.`4647`.Filtering.extended(Self.ranges, in: Self.tags))
+                Benchmark.consume(IETF.RFC.`4647`.Filtering.extended(ranges, in: tags))
             }
         }
 
         @Test
-        func `Lookup.match(_:in:) keeps the candidates`() {
+        func `Lookup.match(_:in:) keeps the candidates`() throws {
+            let tags = try Self.tags()
+            let ranges = try Self.ranges()
             // CEILING: the match keeps a dictionary of candidates and shortened ranges.
             Self.record("IETF.RFC.`4647`.Lookup.match(_:in:)", expected: 3) {
-                Benchmark.consume(IETF.RFC.`4647`.Lookup.match(Self.ranges, in: Self.tags))
+                Benchmark.consume(IETF.RFC.`4647`.Lookup.match(ranges, in: tags))
             }
         }
 
         @Test
-        func `Range.value joins the subtags`() {
+        func `Range.value joins the subtags`() throws {
+            let ranges = try Self.ranges()
             // CEILING: a short joined string stays inline.
-            Self.record("IETF.RFC.`4647`.Range.value", expected: 0) { Benchmark.consume(Self.ranges[0].value) }
+            Self.record("IETF.RFC.`4647`.Range.value", expected: 0) { Benchmark.consume(ranges[0].value) }
         }
 
         @Test
-        func `Range.description joins the subtags`() {
+        func `Range.description joins the subtags`() throws {
+            let ranges = try Self.ranges()
             // CEILING: a short joined string stays inline.
-            Self.record("IETF.RFC.`4647`.Range.description", expected: 0) { Benchmark.consume(Self.ranges[0].description) }
+            Self.record("IETF.RFC.`4647`.Range.description", expected: 0) { Benchmark.consume(ranges[0].description) }
         }
 
         @Test
-        func `Range.isWildcard compares the subtags`() {
+        func `Range.isWildcard compares the subtags`() throws {
+            let ranges = try Self.ranges()
             // CEILING: the comparison allocates nothing.
-            Self.record("IETF.RFC.`4647`.Range.isWildcard", expected: 0) { Benchmark.consume(Self.ranges[0].isWildcard) }
+            Self.record("IETF.RFC.`4647`.Range.isWildcard", expected: 0) { Benchmark.consume(ranges[0].isWildcard) }
         }
     }
 #endif
