@@ -1,7 +1,7 @@
 public import IETF_BCP_47
 
 extension IETF.RFC.`4647` {
-    @frozen public struct Range: Sendable, Equatable, Hashable {
+    @frozen public struct Range: Equatable, Hashable {
         public let subtags: [String]
 
         public init(_ value: some StringProtocol) throws(Error) {

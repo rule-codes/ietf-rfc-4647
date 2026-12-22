@@ -116,6 +116,14 @@ extension IETF.RFC.`4647`.Test.Unit {
         let supported = try tags("en-US")
         #expect(IETF.RFC.`4647`.Lookup.match(try ranges("EN-us-x-1"), in: supported)?.value == "en-US")
     }
+
+    @Test
+    func `Range: a tag gives the range of its subtags`() throws {
+        let tag = try IETF.BCP.`47`.Tag("de-Latn-DE")
+        let range = IETF.RFC.`4647`.Range(tag)
+        #expect(range.subtags == ["de", "Latn", "DE"])
+        #expect(String(describing: range) == "de-Latn-DE")
+    }
 }
 
 extension IETF.RFC.`4647`.Test.`Edge Case` {
