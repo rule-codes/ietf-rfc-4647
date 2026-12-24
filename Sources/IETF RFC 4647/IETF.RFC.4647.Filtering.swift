@@ -25,13 +25,13 @@ extension IETF.RFC.`4647`.Filtering {
         in supported: [IETF.BCP.`47`.Tag]
     ) -> [IETF.BCP.`47`.Tag] {
         filter(supported) { tag in
-            ranges.contains { matches($0, tag) }
+            let subtags = subtags(of: tag)
+            return ranges.contains { matches($0, subtags) }
         }
     }
 
-    private static func matches(_ range: IETF.RFC.`4647`.Range, _ tag: IETF.BCP.`47`.Tag) -> Bool {
+    static func matches(_ range: IETF.RFC.`4647`.Range, _ tag: [String]) -> Bool {
         let range = range.subtags.map { $0.lowercased() }
-        let tag = subtags(of: tag)
         guard let first = range.first, let tagFirst = tag.first else { return false }
         guard first == "*" || first == tagFirst else { return false }
         var r = 1
