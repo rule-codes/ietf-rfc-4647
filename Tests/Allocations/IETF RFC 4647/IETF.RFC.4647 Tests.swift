@@ -2,6 +2,7 @@
     import Benchmark
     import IETF_BCP_47
     import IETF_RFC_4647
+    import IETF_RFC_5646
     import Testing
 
     extension Allocations {
@@ -77,6 +78,30 @@
             let ranges = try Self.ranges()
             // CEILING: the comparison allocates nothing.
             Self.record("IETF.RFC.`4647`.Range.isWildcard", expected: 0) { Benchmark.consume(ranges[0].isWildcard) }
+        }
+
+        static func registry() throws -> IETF.RFC.`5646`.Registry {
+            try IETF.RFC.`5646`.Registry(
+                """
+                File-Date: 2009-09-01
+                %%
+                Type: variant
+                Subtag: 1994
+                Description: Standardized Resian orthography
+                Added: 2009-09-01
+                Prefix: sl-rozaj
+                """
+            )
+        }
+
+        @Test
+        func `subtagsOutsidePrefixes(_:) keeps the subtags that fit no prefix`() throws {
+            let registry = try Self.registry()
+            let tag = try IETF.RFC.`5646`.Tag("is-1994")
+            // CEILING: the check splits the tag, parses each prefix and keeps the subtags that fit none.
+            Self.record("IETF.RFC.`5646`.Registry.subtagsOutsidePrefixes(_:)", expected: 9) {
+                Benchmark.consume(registry.subtagsOutsidePrefixes(tag))
+            }
         }
     }
 #endif
