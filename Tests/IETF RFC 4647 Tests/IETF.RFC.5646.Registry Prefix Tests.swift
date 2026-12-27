@@ -43,11 +43,13 @@ struct `IETF.RFC.5646.Registry Prefix Tests` {
     @Test(arguments: [
         ("sl-IT-rozaj", [String]()),
         ("sl-IT-rozaj-biske-1994", []),
+        ("sl-Latn-IT-rozaj-biske-1994", []),
         ("zh-cmn-Hans-CN", []),
         ("en-fonipa", []),
         ("is-1994", ["1994"]),
         ("sl-biske-rozaj", ["biske"]),
         ("en-cmn", ["cmn"]),
+        ("sl-nedis", []),
     ])
     func `a variant or extended language fits one of its prefixes`(value: String, outside: [String]) throws {
         let registry = try IETF.RFC.`5646`.Registry(text)

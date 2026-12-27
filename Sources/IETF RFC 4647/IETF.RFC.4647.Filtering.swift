@@ -12,7 +12,6 @@ extension IETF.RFC.`4647`.Filtering {
         filter(supported) { tag in
             ranges.contains { range in
                 if range.isWildcard { return true }
-                if range.subtags.contains("*") { return false }
                 let range = range.subtags.map { $0.lowercased() }
                 let tag = subtags(of: tag)
                 return tag.count >= range.count && Array(tag.prefix(range.count)) == range
@@ -32,8 +31,7 @@ extension IETF.RFC.`4647`.Filtering {
 
     static func matches(_ range: IETF.RFC.`4647`.Range, _ tag: [String]) -> Bool {
         let range = range.subtags.map { $0.lowercased() }
-        guard let first = range.first, let tagFirst = tag.first else { return false }
-        guard first == "*" || first == tagFirst else { return false }
+        guard range.first == "*" || range.first == tag.first else { return false }
         var r = 1
         var t = 1
         while r < range.count {

@@ -56,6 +56,12 @@ extension IETF.RFC.`4647`.Test.Unit {
     }
 
     @Test
+    func `Basic filtering: a star among other subtags matches no tag`() throws {
+        let supported = try tags("de", "de-DE", "de-Latn-DE")
+        #expect(values(IETF.RFC.`4647`.Filtering.basic(try ranges("de-*", "*-DE"), in: supported)) == [])
+    }
+
+    @Test
     func `Extended filtering: de-*-DE`() throws {
         let supported = try tags(
             "de-DE",
