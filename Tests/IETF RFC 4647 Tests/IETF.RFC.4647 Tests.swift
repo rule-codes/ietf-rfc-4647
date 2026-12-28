@@ -10,6 +10,22 @@ extension IETF.RFC.`4647` {
     }
 }
 
+private enum Product: IETF.RFC.`4647`.Lookup.Supporting {
+    static let languages: [IETF.BCP.`47`.Tag] = [.en, .nl]
+
+    static let defaultLanguage: IETF.BCP.`47`.Tag = .en
+}
+
+extension IETF.RFC.`4647`.Test.Unit {
+    @Test
+    func `a supporting type takes the explicit language before the wanted ones, else its default`() throws {
+        #expect(Product.language(explicit: .nl, wanted: try ranges("en")) == .nl)
+        #expect(Product.language(wanted: try ranges("nl-BE")) == .nl)
+        #expect(Product.language(wanted: try ranges("fr")) == .en)
+        #expect(Product.language() == .en)
+    }
+}
+
 private func tags(_ values: String...) throws -> [IETF.BCP.`47`.Tag] {
     try values.map { try IETF.BCP.`47`.Tag($0) }
 }
