@@ -11,7 +11,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "IETF RFC 4647", targets: ["IETF RFC 4647"])
+        .library(name: "IETF RFC 4647", targets: ["IETF RFC 4647"]),
+        .library(name: "IETF RFC 4647 Test Support", targets: ["IETF RFC 4647 Test Support"]),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-bcp-47", branch: "main"),
@@ -27,9 +28,17 @@ let package = Package(
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
             ]
         ),
+        .target(
+            name: "IETF RFC 4647 Test Support",
+            dependencies: [
+                .target(name: "IETF RFC 4647")
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "IETF RFC 4647 Tests",
             dependencies: [
+                .target(name: "IETF RFC 4647 Test Support"),
                 .target(name: "IETF RFC 4647"),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
             ]
